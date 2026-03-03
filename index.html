@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>核心资产并购 | 阿合奇惠农投资开发有限责任公司</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+/* === 史诗视界 核心变量 === */
+:root {
+  --gold: #E5C365;
+  --gold-dim: rgba(229, 195, 101, 0.3);
+  --cyan: #4FD1C5;
+  --cyan-dim: rgba(79, 209, 197, 0.2);
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  
+  --glass-bg: rgba(10, 15, 25, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  
+  --font-title: 'Noto Serif SC', serif;
+  --font-data: 'Oswald', sans-serif;
+  --font-mono: 'Courier New', Courier, monospace; /* 用于乱码动画 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
+body { 
+  background-color: #05080f; color: var(--text-main); 
+  font-family: 'PingFang SC', -apple-system, sans-serif; 
+  line-height: 1.8; overflow-x: hidden; 
+}
+
+/* === 优雅互动光标 === */
+#cursor-dot { position: fixed; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s; box-shadow: 0 0 10px var(--gold); }
+#cursor-ring { position: fixed; width: 40px; height: 40px; border: 1px solid var(--gold-dim); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.3s ease-out, height 0.3s ease-out, border-color 0.3s, background 0.3s; }
+body.hovering #cursor-dot { width: 0; height: 0; }
+body.hovering #cursor-ring { width: 60px; height: 60px; background: rgba(229, 195, 101, 0.05); border-color: var(--gold); backdrop-filter: blur(2px); }
+
+/* === 核心：全屏实景背景图 (带视差和暗色遮罩) === */
+.parallax-bg {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;
+  background-image: url('https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover; background-position: center; background-attachment: fixed;
+  transform: scale(1.05); 
+}
+.bg-overlay {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+  background: linear-gradient(to bottom, rgba(5,8,15,0.7) 0%, rgba(5,8,15,0.85) 100%);
+}
+
+/* === 玻璃态头部 === */
+header { 
+  padding: 25px 5vw; display: flex; justify-content: space-between; align-items: center; 
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(5px); transition: all 0.4s;
+}
+header.scrolled { background: rgba(5, 8, 15, 0.85); backdrop-filter: blur(15px); padding: 15px 5vw; }
+.logo-wrapper { display: flex; align-items: center; gap: 12px; }
+.logo-icon { width: 32px; height: 32px; color: var(--gold); }
+.logo-text { font-family: var(--font-title); font-size: 1.2rem; font-weight: 700; color: #fff; letter-spacing: 1.5px; }
+
+/* === 页面主体框架 === */
+main { position: relative; z-index: 10; padding-top: 15vh; }
+
+/* 巨幕标题区 */
+.hero { padding: 5vh 5vw 10vh; text-align: center; }
+.hero-tag { display: inline-block; font-family: var(--font-data); font-size: 0.9rem; letter-spacing: 4px; color: var(--gold); margin-bottom: 20px; text-transform: uppercase; border: 1px solid var(--gold-dim); padding: 5px 20px; border-radius: 50px; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); }
+.hero-title { font-family: var(--font-title); font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.2; margin-bottom: 25px; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.hero-title span { color: var(--gold); }
+.hero-desc { font-size: 1.2rem; color: var(--text-muted); max-width: 800px; margin: 0 auto; line-height: 1.8; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+/* 数据优势条 */
+.stats-banner {
+  display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px;
+  padding: 40px 5vw; background: rgba(0,0,0,0.5); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px); margin-bottom: 100px;
+}
+.stat-item { text-align: center; }
+.stat-val { font-family: var(--font-data); font-size: 2.5rem; color: var(--cyan); line-height: 1; margin-bottom: 5px; text-shadow: 0 0 15px var(--cyan-dim); }
+.stat-lbl { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; }
+
+/* === 交替排版的资产模块 === */
+.asset-section { max-width: 1400px; margin: 0 auto 120px; padding: 0 5vw; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.asset-section.reverse { grid-template-columns: 1fr 1fr; }
+
+/* 玻璃态内容面板 */
+.asset-content {
+  background: var(--glass-bg); padding: 50px; border-radius: 20px;
+  border: 1px solid var(--glass-border); backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative; overflow: hidden;
+}
+.asset-content::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gold); }
+
+/* 装饰性细节 */
+.deco-coord { position: absolute; top: 20px; right: 20px; font-family: var(--font-data); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 2px; opacity: 0.5; }
+.element-mark { font-family: var(--font-data); font-size: 5rem; font-weight: 700; color: rgba(255,255,255,0.05); position: absolute; bottom: 10px; right: 20px; line-height: 1; pointer-events: none; }
+.asset-name { font-family: var(--font-title); font-size: 2.2rem; margin-bottom: 25px; line-height: 1.3; }
+
+/* 数据网格 (加入乱码解码样式) */
+.data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0; padding: 25px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); }
+.data-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+.data-value { font-family: var(--font-mono); font-size: 2.8rem; font-weight: bold; color: var(--text-main); line-height: 1; display: flex; align-items: baseline; }
+.data-value span { font-size: 1rem; color: var(--text-muted); font-family: 'PingFang SC', sans-serif; margin-left: 8px; font-weight: normal; }
+.data-value.highlight { color: var(--gold); text-shadow: 0 0 15px var(--gold-dim); }
+.data-value.mineral { color: var(--cyan); text-shadow: 0 0 15px var(--cyan-dim); }
+
+.asset-desc { font-size: 1.05rem; color: var(--text-muted); line-height: 1.9; text-align: justify; }
+
+/* === 视觉媒体区域 === */
+.asset-visual { position: relative; height: 500px; border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: 0 30px 60px rgba(0,0,0,0.6); transform-style: preserve-3d; background: #0a0e17; }
+.asset-visual.interactive-3d:hover { border-color: var(--gold-dim); }
+.asset-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+.asset-visual:hover img { transform: scale(1.05); }
+
+/* == 全新纯代码科技特效：动态地质雷达 (用于替代缺失的图片) == */
+.radar-ui { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.radar-grid { position: absolute; width: 200%; height: 200%; background-image: linear-gradient(rgba(79, 209, 197, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(79, 209, 197, 0.1) 1px, transparent 1px); background-size: 40px 40px; transform: rotateX(60deg) translateY(-50px); animation: gridMove 20s linear infinite; }
+@keyframes gridMove { 0% { transform: rotateX(60deg) translateY(0); } 100% { transform: rotateX(60deg) translateY(40px); } }
+.radar-circle { position: absolute; width: 300px; height: 300px; border: 1px dashed rgba(229, 195, 101, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.radar-circle::before { content: ''; width: 200px; height: 200px; border: 1px solid rgba(229, 195, 101, 0.2); border-radius: 50%; position: absolute; }
+.radar-circle::after { content: ''; width: 100px; height: 100px; border: 1px solid rgba(229, 195, 101, 0.5); border-radius: 50%; position: absolute; }
+.radar-scanner { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 70%, rgba(229, 195, 101, 0.4) 100%); animation: scanRotate 4s linear infinite; }
+@keyframes scanRotate { 100% { transform: rotate(360deg); } }
+.radar-dot { position: absolute; width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 10px var(--cyan); top: 35%; left: 60%; animation: dotPing 2s infinite; }
+@keyframes dotPing { 0%, 100% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; transform: scale(1.5); } }
+.radar-text { position: absolute; bottom: 20px; left: 20px; font-family: var(--font-data); color: var(--gold); letter-spacing: 2px; font-size: 0.8rem; }
+
+/* 边角装饰框 */
+.visual-overlay { position: absolute; inset: 0; pointer-events: none; border: 10px solid rgba(0,0,0,0.3); }
+.visual-overlay::before, .visual-overlay::after { content: ''; position: absolute; width: 40px; height: 40px; border: 2px solid var(--gold); }
+.visual-overlay::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.visual-overlay::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+/* === 底部行动区 === */
+.footer-cta { text-align: center; padding: 100px 5vw; background: rgba(0,0,0,0.6); border-top: 1px solid var(--glass-border); backdrop-filter: blur(15px); }
+.cta-title { font-family: var(--font-title); font-size: 2.2rem; margin-bottom: 20px; }
+.cta-title span { color: var(--gold); border-bottom: 2px solid var(--gold); padding-bottom: 5px; }
+.cta-desc { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 50px; }
+
+.btn-group { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.action-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 18px 45px; border-radius: 4px; font-family: var(--font-data); font-size: 1.4rem; font-weight: 500;
+  color: #fff; text-decoration: none; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border); overflow: hidden; transition: all 0.4s;
+}
+.action-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--gold); transition: left 0.4s ease; z-index: -1; }
+.action-btn:hover { color: #000; border-color: var(--gold); box-shadow: 0 10px 30px var(--gold-dim); }
+.action-btn:hover::before { left: 0; }
+
+/* === 丝滑入场动画 === */
+.reveal { opacity: 0; transform: translateY(50px); transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+@media(max-width: 900px){
+  .asset-section { grid-template-columns: 1fr; gap: 40px; margin-bottom: 80px; }
+  .asset-section.reverse .asset-visual { order: -1; } 
+  .hero-title { font-size: 2.5rem; }
+  .asset-visual { height: 300px; }
+  .data-grid { grid-template-columns: 1fr; gap: 20px; }
+  .action-btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <div class="parallax-bg" id="parallax-bg"></div>
+  <div class="bg-overlay"></div>
+
+  <header id="header">
+    <div class="logo-wrapper">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8.53 13.5c-3.5 0-6.33-2.4-6.33-5.36S5.03 2.78 8.53 2.78c3.5 0 6.34 2.4 6.34 5.36 0 2.96-2.84 5.36-6.34 5.36zm4.6 1.48c.18-.53.28-1.1.28-1.7 0-3.32-3.1-6.02-6.93-6.02-1.07 0-2.08.2-3 .56 1.15-2.22 3.8-3.75 6.84-3.75 4.14 0 7.5 2.82 7.5 6.3 0 1.63-.73 3.12-1.92 4.25l.84 2.16-2.4-.73c-.93.3-1.93.47-3 .47-1.14 0-2.23-.2-3.21-.54zm-6.28-4.43c.4 0 .72-.28.72-.64s-.32-.64-.72-.64-.72.28-.72.64.32.64.72.64zm4.24 0c.4 0 .72-.28.72-.64s-.32-.64-.72-.64-.72.28-.72.64.32.64.72.64zm6.65 1.54c.33 0 .6-.24.6-.53s-.27-.53-.6-.53-.6.24-.6.53.27.53.6.53zm-3.4 0c.33 0 .6-.24.6-.53s-.27-.53-.6-.53-.6.24-.6.53.27.53.6.53z"/>
+      </svg>
+      <span class="logo-text">阿合奇惠农投资开发有限责任公司</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero reveal">
+      <div class="hero-tag">Core Mineral Assets</div>
+      <h1 class="hero-title">关于 <span>建筑石料用灰岩</span> <br>与 <span>白云岩</span> 购买公告</h1>
+      <p class="hero-desc">掌握核心稀缺矿产，诚邀全国实力资本共议阿合奇惠农投资开发有限责任公司旗下核心资产并购合作。</p>
+    </section>
+
+    <section class="stats-banner reveal">
+      <div class="stat-item">
+        <div class="stat-val">OFFICIAL</div>
+        <div class="stat-lbl">官方直售资质</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">>3000 W</div>
+        <div class="stat-lbl">亿级资源储量</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">HIGH-PURITY</div>
+        <div class="stat-lbl">高纯度碳酸盐岩</div>
+      </div>
+    </section>
+
+    <section class="asset-section reveal">
+      <div class="asset-content">
+        <div class="deco-coord">LOC: 40°58'N 78°44'E</div>
+        <div class="element-mark">Ca</div>
+        <h2 class="asset-name">新疆阿合奇县哈拉奇乡<br>建筑石料用灰岩1号矿</h2>
+        
+        <div class="data-grid">
+          <div>
+            <div class="data-label">预估矿产资源量</div>
+            <div class="data-value highlight"><span class="decode-text" data-target="230.04">000.00</span><span>万吨</span></div>
+          </div>
+          <div>
+            <div class="data-label">核心成分：含钙量</div>
+            <div class="data-value highlight"><span class="decode-text" data-target="54.14">00.00</span></div>
+          </div>
+        </div>
+        <p class="asset-desc">矿藏资源非常丰富，具有优异的物理特性与极高的纯度。用途广泛，地理位置优越，可直接作为核心基石应用于大型基建项目、水泥制造及水利工程。</p>
+      </div>
+      
+      <div class="asset-visual interactive-3d">
+        <div class="radar-ui">
+          <div class="radar-grid"></div>
+          <div class="radar-circle">
+            <div class="radar-scanner"></div>
+            <div class="radar-dot"></div>
+          </div>
+          <div class="radar-text">SCANNING GEOLOGICAL DATA...</div>
+        </div>
+        <div class="visual-overlay"></div>
+      </div>
+    </section>
+
+    <section class="asset-section reverse reveal">
+      <div class="asset-visual interactive-3d">
+        <img src="微信图片_2026-03-03_130642_901.jpg" alt="喀拉布隆白云岩二区实景" onerror="this.src='https://via.placeholder.com/1000x800/1a202c/4FD1C5?text=请确保图片 微信图片_2026-03-03_130642_901.jpg 存在'">
+        <div class="visual-overlay"></div>
+      </div>
+
+      <div class="asset-content">
+        <div class="deco-coord">LOC: 40°59'N 78°45'E</div>
+        <div class="element-mark">Mg</div>
+        <h2 class="asset-name">新疆阿合奇县喀拉布隆<br>白云岩二区</h2>
+        
+        <div class="data-grid">
+          <div>
+            <div class="data-label">预估矿产资源量</div>
+            <div class="data-value mineral"><span class="decode-text" data-target="3096.50">0000.00</span><span>万吨</span></div>
+          </div>
+          <div>
+            <div class="data-label">核心成分：含镁量</div>
+            <div class="data-value mineral"><span class="decode-text" data-target="20.02">00.00</span></div>
+          </div>
+        </div>
+        <p class="asset-desc">该矿区资源储量极其庞大，是一种富含钙镁的碳酸盐岩。因其特殊的化学成分与物理特性，投资风险低且利润非常可观，广泛用于冶金、化工、建材等多领域。</p>
+      </div>
+    </section>
+
+    <section class="footer-cta reveal">
+      <h2 class="cta-title">具体购买金额 <span>价格面议</span></h2>
+      <p class="cta-desc">欢迎全国各地有购买意向的老板致电阿合奇惠农投资，随时安排专人对接洽谈。</p>
+      
+      <div class="btn-group">
+        <a href="tel:18129087888" class="action-btn interactive">
+          <span>📞 +86 181-2908-7888</span>
+        </a>
+        <a href="tel:18099782692" class="action-btn interactive">
+          <span>📞 +86 180-9978-2692</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* 1. 丝滑跟随光标 */
+    const cursorDot = document.getElementById('cursor-dot'), cursorRing = document.getElementById('cursor-ring');
+    let mx = window.innerWidth/2, my = window.innerHeight/2, rx = mx, ry = my;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursorDot.style.transform = `translate(calc(${mx}px - 50%), calc(${my}px - 50%))`; });
+    function renderCursor() { rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15; cursorRing.style.transform = `translate(calc(${rx}px - 50%), calc(${ry}px - 50%))`; requestAnimationFrame(renderCursor); }
+    renderCursor();
+
+    /* 交互元素的悬停响应 */
+    document.querySelectorAll('a, .interactive, .interactive-3d').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+    });
+
+    /* 2. 背景图片视差滚动与导航栏变色 */
+    const bg = document.getElementById('parallax-bg');
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      bg.style.transform = `translateY(${scrolled * 0.3}px) scale(1.05)`;
+      if(scrolled > 50) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    });
+
+    /* 3. 卡片与图片的 3D 悬停特效 */
+    document.querySelectorAll('.interactive-3d, .asset-content').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -8; 
+        const rotateY = ((x / rect.width) - 0.5) * 8;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      card.addEventListener('mouseleave', () => card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`);
+    });
+
+    /* 4. 终极科技感：乱码解码数字动画 (Decoding Animation) */
+    function decodeText(element) {
+      if(element.dataset.decoded === "true") return;
+      element.dataset.decoded = "true";
+      
+      const targetValue = element.getAttribute('data-target');
+      const duration = 1200; // 动画持续1.2秒
+      const interval = 30;   // 每30毫秒跳动一次
+      let iterations = duration / interval;
+      let currentIter = 0;
+
+      const timer = setInterval(() => {
+        currentIter++;
+        if (currentIter >= iterations) {
+          clearInterval(timer);
+          element.innerText = targetValue; // 最后锁定真实数值
+        } else {
+          // 疯狂闪烁的随机乱码
+          element.innerText = (Math.random() * 9999).toFixed(2);
+        }
+      }, interval);
+    }
+
+    /* 滚动淡入与触发解码 */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          
+          // 找到当前区域内的数字并解码
+          const decoders = entry.target.querySelectorAll('.decode-text');
+          decoders.forEach(el => {
+            setTimeout(() => decodeText(el), 200); // 稍微延迟一下触发，效果更好
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
